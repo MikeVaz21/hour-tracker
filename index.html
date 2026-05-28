@@ -1,0 +1,617 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --blue:#00AEEF;--blue-dark:#0090C8;--blue-pale:#E8F7FD;
+  --dark:#1C2333;--dark-2:#2D3748;--gray:#64748B;--gray-light:#94A3B8;
+  --border:#E2E8F0;--bg:#F8FAFC;--white:#FFFFFF;
+  --success:#10B981;--success-bg:#ECFDF5;
+  --warning:#F59E0B;--warning-bg:#FFFBEB;
+  --danger:#EF4444;--danger-bg:#FEF2F2;
+  --purple:#8B5CF6;--purple-bg:#F5F3FF;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  --font:'Plus Jakarta Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased;}
+.hidden{display:none!important;}
+
+/* LOGIN */
+.login-page{min-height:100vh;background:linear-gradient(135deg,#EAF6FD,#F8FAFC,#EAF6FD);display:flex;align-items:center;justify-content:center;padding:1rem;}
+.login-box{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:2.25rem 1.75rem;width:100%;max-width:380px;animation:slideUp 0.4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.login-brand{display:flex;justify-content:center;margin-bottom:1.5rem;}
+.login-title{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:4px;text-align:center;}
+.login-sub{font-size:13px;color:var(--gray);margin-bottom:1.5rem;text-align:center;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--dark-2);margin-bottom:5px;letter-spacing:0.06em;}
+.field input{width:100%;padding:10px 13px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);font-size:14px;color:var(--dark);background:var(--white);transition:border-color 0.15s;}
+.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,174,239,0.1);}
+.pin-row{display:flex;gap:8px;justify-content:center;margin:6px 0;}
+.pin-digit{width:52px;height:56px;text-align:center;font-size:22px;font-weight:700;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);color:var(--dark);transition:border-color 0.15s,transform 0.1s;}
+.pin-digit:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,174,239,0.1);transform:scale(1.04);}
+.login-err{font-size:12px;color:var(--danger);min-height:16px;margin:5px 0;text-align:center;font-weight:500;}
+.btn-signin{width:100%;padding:12px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;box-shadow:0 4px 12px rgba(0,174,239,0.3);transition:all 0.15s;}
+.btn-signin:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-signin:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* APP SHELL — full width, no horizontal overflow */
+.app-shell{min-height:100vh;background:var(--bg);overflow-x:hidden;}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);}
+.topbar-brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;}
+.topbar-divider{width:1px;height:20px;background:var(--border);flex-shrink:0;}
+.topbar-app{font-size:12px;font-weight:700;color:var(--gray);white-space:nowrap;}
+.topbar-right{display:flex;align-items:center;gap:8px;min-width:0;}
+.user-pill{display:flex;align-items:center;gap:7px;padding:4px 8px 4px 4px;background:var(--bg);border-radius:40px;border:1px solid var(--border);min-width:0;}
+.user-ava{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
+.user-nm{font-size:11px;font-weight:700;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;}
+.user-em{font-size:10px;color:var(--gray-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;}
+.admin-tag{font-size:8px;font-weight:700;background:var(--blue);color:#fff;padding:1px 5px;border-radius:20px;margin-left:3px;flex-shrink:0;}
+.btn-out{font-size:11px;font-weight:600;color:var(--gray);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 9px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.15s;}
+.btn-out:hover{border-color:var(--danger);color:var(--danger);}
+
+.tabs-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none;}
+.tabs-wrap::-webkit-scrollbar{display:none;}
+.tab{padding:12px 14px;font-size:12px;font-weight:600;color:var(--gray-light);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 0.15s,border-color 0.15s;white-space:nowrap;flex-shrink:0;}
+.tab:hover{color:var(--dark);}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* CONTENT — constrained width, no overflow */
+.content{max-width:660px;margin:0 auto;padding:1.25rem 1rem;}
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);padding:1.125rem;margin-bottom:1rem;animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.card-title{font-size:10px;font-weight:700;color:var(--gray-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.125rem;}
+.metric{background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);padding:12px 10px;text-align:center;}
+.metric-val{font-size:20px;font-weight:800;color:var(--dark);letter-spacing:-0.5px;}
+.metric-val.blue{color:var(--blue);}
+.metric-label{font-size:10px;color:var(--gray-light);margin-top:2px;font-weight:500;}
+
+/* TIMER */
+.timer-display{font-size:46px;font-weight:800;color:var(--dark);text-align:center;letter-spacing:-2px;font-family:var(--mono);padding:6px 0;transition:color 0.3s;}
+.timer-display.running{color:var(--blue);}
+.timer-status{text-align:center;height:20px;margin-top:2px;}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;}
+.badge-run{background:var(--success-bg);color:var(--success);}
+.badge-run::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.badge-idle{background:var(--warning-bg);color:var(--warning);}
+.timer-controls{display:flex;gap:8px;justify-content:center;margin-top:1.125rem;}
+.btn-start{padding:10px 28px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,174,239,0.28);transition:all 0.15s;}
+.btn-start:hover{transform:translateY(-1px);}
+.btn-start:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-stop{padding:10px 28px;border-radius:var(--radius-sm);border:1.5px solid var(--danger);background:var(--white);color:var(--danger);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-stop:hover{background:var(--danger);color:#fff;}
+.btn-stop:disabled{opacity:0.35;cursor:not-allowed;}
+.note-input{display:flex;gap:8px;margin-top:10px;}
+.note-input input{flex:1;padding:8px 13px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);font-size:13px;color:var(--dark);background:var(--bg);transition:border-color 0.15s;}
+.note-input input:focus{outline:none;border-color:var(--blue);background:var(--white);}
+.sync-msg{text-align:center;font-size:11px;font-weight:600;min-height:14px;margin-top:6px;}
+.idle-warn{background:var(--warning-bg);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-sm);padding:10px 13px;margin-top:10px;display:none;}
+.idle-warn-text{font-size:12px;color:var(--warning);font-weight:600;}
+.idle-prog-track{height:3px;background:rgba(245,158,11,0.2);border-radius:2px;margin-top:7px;overflow:hidden;}
+.idle-prog-fill{height:100%;background:var(--warning);border-radius:2px;transition:width 1s linear;}
+.idle-paused{background:var(--warning-bg);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius-sm);padding:10px 13px;margin-top:10px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--warning);display:none;}
+
+/* TASKS */
+.task-add{display:flex;gap:7px;margin-bottom:12px;}
+.task-add input{flex:1;padding:8px 13px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);font-size:13px;color:var(--dark);background:var(--bg);min-width:0;}
+.task-add input:focus{outline:none;border-color:var(--blue);background:var(--white);}
+.btn-add{padding:8px 14px;border-radius:var(--radius-sm);border:none;background:var(--blue);color:#fff;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.btn-add:hover{background:var(--blue-dark);}
+.task-section-hdr{font-size:10px;font-weight:700;color:var(--gray-light);letter-spacing:0.08em;text-transform:uppercase;margin:12px 0 7px;}
+.task-row{display:flex;align-items:flex-start;gap:7px;padding:9px 11px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);margin-bottom:5px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;}
+.task-row:hover{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,174,239,0.06);}
+.task-name{flex:1;font-size:13px;color:var(--dark);font-weight:500;min-width:0;word-break:break-word;}
+.task-name.done{text-decoration:line-through;color:var(--gray-light);}
+.task-meta{font-size:11px;color:var(--gray-light);margin-top:2px;}
+.task-progress-mini{height:3px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden;width:60px;}
+.task-progress-mini-fill{height:100%;background:var(--blue);border-radius:2px;}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;cursor:pointer;border:none;white-space:nowrap;flex-shrink:0;transition:all 0.15s;}
+.tag-todo{background:#EFF6FF;color:#3B82F6;}
+.tag-inp{background:var(--warning-bg);color:var(--warning);}
+.tag-done-btn{background:var(--success-bg);color:var(--success);}
+.tag-proj{background:var(--purple-bg);color:var(--purple);}
+.task-del{background:none;border:none;cursor:pointer;color:var(--gray-light);font-size:13px;padding:1px 3px;border-radius:3px;flex-shrink:0;transition:color 0.15s;}
+.task-del:hover{color:var(--danger);}
+.check-circle{width:16px;height:16px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.check-circle svg{width:9px;height:9px;}
+.task-empty{font-size:12px;color:var(--gray-light);padding:6px 0;font-style:italic;}
+.completed-row{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);margin-bottom:5px;opacity:0.7;}
+.completed-name{flex:1;font-size:12px;color:var(--gray);text-decoration:line-through;min-width:0;word-break:break-word;}
+.completed-date{font-size:10px;color:var(--gray-light);white-space:nowrap;flex-shrink:0;}
+
+/* SESSIONS */
+.session-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);margin-bottom:7px;}
+.session-dur{font-size:15px;font-weight:800;color:var(--dark);letter-spacing:-0.3px;}
+.session-meta{font-size:11px;color:var(--gray-light);margin-top:2px;}
+.session-tasks-line{font-size:10px;font-weight:600;color:var(--success);margin-top:2px;}
+.pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:0.03em;flex-shrink:0;margin-left:8px;}
+.pill-synced{background:var(--success-bg);color:var(--success);}
+.pill-local{background:var(--bg);color:var(--gray-light);border:1px solid var(--border);}
+.pill-failed{background:var(--danger-bg);color:var(--danger);}
+
+/* WEEK */
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.week-lbl{font-size:14px;font-weight:700;color:var(--dark);}
+.btn-nav{padding:5px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--dark);font-size:12px;cursor:pointer;transition:all 0.15s;}
+.btn-nav:hover{border-color:var(--blue);color:var(--blue);}
+.day-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.day-lbl{font-size:11px;font-weight:600;color:var(--gray-light);width:28px;flex-shrink:0;}
+.bar-track{flex:1;height:7px;background:var(--bg);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-dark));border-radius:3px;transition:width 0.4s;}
+.day-val{font-size:11px;font-weight:600;color:var(--dark);width:40px;text-align:right;flex-shrink:0;}
+.email-preview{background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);padding:12px;font-family:var(--mono);font-size:11px;color:var(--gray);line-height:1.75;white-space:pre-wrap;margin-bottom:10px;}
+.sep{border:none;border-top:1px solid var(--border);margin:12px 0;}
+.inline-row{display:flex;gap:7px;align-items:center;margin-bottom:8px;}
+.inline-row label{font-size:10px;font-weight:700;color:var(--dark-2);white-space:nowrap;width:70px;flex-shrink:0;letter-spacing:0.04em;}
+.inline-row input{flex:1;padding:7px 11px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);font-size:12px;color:var(--dark);background:var(--white);min-width:0;}
+.inline-row input:focus{outline:none;border-color:var(--blue);}
+.btn-send{padding:8px 16px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.btn-copy{padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--dark);font-family:var(--font);font-size:12px;cursor:pointer;}
+.status-line{font-size:11px;font-weight:600;min-height:14px;margin-top:6px;}
+
+/* SALES — single column on narrow, 2-col on wide */
+.sales-section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sales-period-note{font-size:10px;color:var(--gray-light);}
+.sales-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px;}
+@media(max-width:480px){.sales-grid{grid-template-columns:1fr;}}
+.sales-card{background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);padding:12px;overflow:hidden;}
+.sales-card.weekly{border-left:3px solid var(--blue);}
+.sales-card.monthly{border-left:3px solid var(--purple);}
+.sales-label{font-size:10px;font-weight:700;color:var(--gray-light);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:2px;}
+.sales-period-badge{font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;display:inline-block;margin-bottom:6px;}
+.sales-period-badge.w{background:var(--blue-pale);color:var(--blue-dark);}
+.sales-period-badge.m{background:var(--purple-bg);color:var(--purple);}
+.sales-value{font-size:24px;font-weight:800;letter-spacing:-0.5px;line-height:1.1;}
+.sales-goal-txt{font-size:10px;color:var(--gray-light);margin-top:1px;}
+.sales-prog-track{height:5px;background:var(--border);border-radius:3px;margin:8px 0;overflow:hidden;}
+.sales-prog-fill{height:100%;border-radius:3px;transition:width 0.4s;}
+.sales-inputs{display:flex;gap:5px;align-items:center;}
+.sales-inputs input{flex:1;padding:5px 7px;border-radius:var(--radius-sm);border:1px solid var(--border);font-family:var(--font);font-size:11px;color:var(--dark);background:var(--white);min-width:0;}
+.sales-inputs input:focus{outline:none;border-color:var(--blue);}
+.btn-sales-save{padding:5px 9px;border-radius:var(--radius-sm);border:none;background:var(--blue);color:#fff;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal-box{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:480px;max-height:88vh;overflow-y:auto;animation:slideUp 0.2s ease;}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:1.125rem 1.125rem 0;}
+.modal-title{font-size:15px;font-weight:800;color:var(--dark);}
+.modal-close{background:none;border:none;font-size:18px;color:var(--gray-light);cursor:pointer;padding:0 3px;}
+.modal-close:hover{color:var(--dark);}
+.modal-body{padding:1.125rem;}
+.modal-field{margin-bottom:12px;}
+.modal-field label{display:block;font-size:10px;font-weight:700;color:var(--dark-2);margin-bottom:4px;letter-spacing:0.05em;}
+.modal-field input,.modal-field textarea,.modal-field select{width:100%;padding:7px 11px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font);font-size:13px;color:var(--dark);background:var(--white);}
+.modal-field input:focus,.modal-field textarea:focus,.modal-field select:focus{outline:none;border-color:var(--blue);}
+.modal-field textarea{min-height:72px;resize:vertical;}
+.prog-row{display:flex;align-items:center;gap:10px;}
+.prog-row input[type=range]{flex:1;accent-color:var(--blue);}
+.prog-pct{font-size:13px;font-weight:800;color:var(--blue);width:36px;text-align:right;}
+.prog-bar-lg{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:5px;}
+.prog-bar-lg-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-dark));border-radius:4px;transition:width 0.2s;}
+.modal-footer{display:flex;gap:7px;justify-content:flex-end;padding:0 1.125rem 1.125rem;}
+.btn-modal-save{padding:8px 18px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;}
+.btn-modal-cancel{padding:8px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--gray);font-family:var(--font);font-size:13px;cursor:pointer;}
+.btn-modal-danger{padding:8px 14px;border-radius:var(--radius-sm);border:none;background:var(--danger-bg);color:var(--danger);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;}
+.assigned-badge{display:inline-flex;align-items:center;gap:5px;background:var(--blue-pale);color:var(--blue-dark);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;}
+
+/* ADMIN */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;margin-bottom:1rem;}
+.member-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all 0.2s;}
+.member-card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(0,174,239,0.1);transform:translateY(-2px);}
+.member-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;margin-bottom:8px;}
+.member-name{font-size:12px;font-weight:700;color:var(--dark);}
+.member-hrs{font-size:22px;font-weight:800;color:var(--dark);letter-spacing:-0.5px;margin:3px 0;}
+.member-sessions{font-size:10px;color:var(--gray-light);margin-bottom:8px;}
+.member-bar-track{height:3px;background:var(--bg);border-radius:2px;overflow:hidden;}
+.member-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-dark));border-radius:2px;}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--gray);background:none;border:none;cursor:pointer;padding:0;}
+.back-btn:hover{color:var(--blue);}
+.detail-name{font-size:16px;font-weight:800;color:var(--dark);}
+.admin-loading{text-align:center;padding:2.5rem;color:var(--gray-light);font-size:13px;}
+.admin-spinner{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 10px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.btn-retry{padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--gray);font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;}
+.btn-assign{padding:7px 14px;border-radius:var(--radius-sm);border:none;background:var(--blue);color:#fff;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;}
+.btn-assign:hover{background:var(--blue-dark);}
+.admin-task-row{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);margin-bottom:5px;}
+.admin-task-info{flex:1;min-width:0;}
+.admin-task-name{font-size:12px;font-weight:600;color:var(--dark);word-break:break-word;}
+.admin-task-meta{font-size:10px;color:var(--gray-light);margin-top:1px;}
+.admin-task-prog{font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0;}
+.request-row{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--warning);background:var(--warning-bg);margin-bottom:5px;}
+.request-info{flex:1;font-size:12px;color:var(--dark);min-width:0;}
+.request-sub{font-size:10px;color:var(--gray);margin-top:1px;}
+.btn-approve{padding:4px 10px;border-radius:var(--radius-sm);border:none;background:var(--success);color:#fff;font-family:var(--font);font-size:10px;font-weight:700;cursor:pointer;flex-shrink:0;}
+.btn-decline{padding:4px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--gray);font-family:var(--font);font-size:10px;cursor:pointer;flex-shrink:0;}
+</style>
+
+<div id="root"></div>
+<div id="modal-root"></div>
+
+<script>
+const WEBHOOK='https://omarcitowo.app.n8n.cloud/webhook/fd1cb196-2ed5-4413-aa4e-c085b9d5bbe8';
+const AUTH_WEBHOOK='https://omarcitowo.app.n8n.cloud/webhook/Work-tracker-auth';
+const ADMIN_WEBHOOK='https://omarcitowo.app.n8n.cloud/webhook/fe85d998-4953-4f46-b182-7787a7d9afd3';
+const SK='wt_v4';
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const IDLE_MS=15*60*1000,WARN_MS=60*1000;
+
+const DEF_W=[
+  {id:'calls',label:'Calls Made',period:'w',current:0,goal:50},
+  {id:'emails',label:'Emails Sent',period:'w',current:0,goal:100},
+  {id:'meetings',label:'Meetings',period:'w',current:0,goal:10},
+  {id:'demos',label:'Demos',period:'w',current:0,goal:5},
+];
+const DEF_M=[
+  {id:'deals',label:'Deals Closed',period:'m',current:0,goal:10},
+  {id:'revenue',label:'Revenue ($)',period:'m',current:0,goal:10000},
+  {id:'leads',label:'Leads Contacted',period:'m',current:0,goal:200},
+  {id:'pipeline',label:'Pipeline Value ($)',period:'m',current:0,goal:50000},
+];
+
+let user=null,running=false,startTime=null,elapsed=0;
+let tickInt=null,idleTO=null,warnTO=null,cntInt=null;
+let sessions=[],tasks=[],completedHistory=[],sessionDone=[];
+let salesMetrics=null;
+let weekOffset=0,adminData=null,adminWeekOffset=0,selectedMember=null,adminLoading=false;
+let teamContacts=[];
+
+const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;};
+const fmtH=h=>{const hh=Math.floor(h),mm=Math.round((h-hh)*60);if(hh===0)return mm+'m';return mm>0?`${hh}h ${mm}m`:`${hh}h`;};
+const fmtMs=ms=>fmtH(ms/3600000);
+const todayISO=()=>new Date().toISOString().split('T')[0];
+const fmtTime=d=>{try{return new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
+const fmtDate=iso=>{try{return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});}catch(e){return iso;}};
+const ini=n=>(n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+const pcnt=(c,g)=>g>0?Math.min(100,Math.round((c/g)*100)):0;
+const getWK=()=>{const d=new Date(),day=d.getDay(),m=new Date(d);m.setDate(d.getDate()-((day+6)%7));return m.toISOString().split('T')[0];};
+const getMK=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;};
+
+function defMetrics(){return{weekly:JSON.parse(JSON.stringify(DEF_W)),monthly:JSON.parse(JSON.stringify(DEF_M)),weekKey:getWK(),monthKey:getMK()};}
+function checkReset(sm){if(!sm)return defMetrics();if(sm.weekKey!==getWK()){sm.weekly=JSON.parse(JSON.stringify(DEF_W));sm.weekKey=getWK();}if(sm.monthKey!==getMK()){sm.monthly=JSON.parse(JSON.stringify(DEF_M));sm.monthKey=getMK();}return sm;}
+
+function save(){try{localStorage.setItem(SK,JSON.stringify({user,sessions:sessions.map(s=>({...s,start:s.start instanceof Date?s.start.toISOString():s.start,end:s.end instanceof Date?s.end.toISOString():s.end})),tasks,completedHistory:completedHistory.map(t=>({...t,completedAt:t.completedAt instanceof Date?t.completedAt.toISOString():t.completedAt})),salesMetrics}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(SK)||'{}');user=d.user||null;sessions=(d.sessions||[]).map(s=>({...s,start:new Date(s.start),end:new Date(s.end)}));tasks=d.tasks||[];completedHistory=(d.completedHistory||[]).map(t=>({...t,completedAt:t.completedAt?new Date(t.completedAt):null}));salesMetrics=d.salesMetrics||null;}catch(e){}}
+function parseS(s){return{...s,start:s.start instanceof Date?s.start:new Date(s.start),end:s.end instanceof Date?s.end:new Date(s.end),duration:s.duration||(s.duration_min?s.duration_min*60000:0),completedTasks:s.completedTasks||[],sent:true,failed:false};}
+
+function render(){document.getElementById('root').innerHTML=user?appHTML():loginHTML();user?initApp():initLogin();}
+
+function loginHTML(){return`<div class="login-page"><div class="login-box">
+  <div class="login-brand"><div style="width:40px;height:40px;background:linear-gradient(135deg,#00AEEF,#0090C8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;margin-right:10px;">B</div><div><div style="font-size:15px;font-weight:800;color:var(--dark);">BIZSPEEDAI</div><div style="font-size:10px;color:var(--gray-light);">Work Tracker</div></div></div>
+  <div class="login-title">Welcome back</div>
+  <div class="login-sub">Sign in to your team workspace</div>
+  <div class="field"><label>EMAIL</label><input type="email" id="lE" placeholder="you@bizspeedai.com" /></div>
+  <div class="field"><label>4-DIGIT PIN</label><div class="pin-row"><input class="pin-digit" id="p0" maxlength="1" type="password" inputmode="numeric"/><input class="pin-digit" id="p1" maxlength="1" type="password" inputmode="numeric"/><input class="pin-digit" id="p2" maxlength="1" type="password" inputmode="numeric"/><input class="pin-digit" id="p3" maxlength="1" type="password" inputmode="numeric"/></div></div>
+  <div class="login-err" id="lErr"></div>
+  <button class="btn-signin" id="lBtn" onclick="doLogin()">Sign In →</button>
+</div></div>`;}
+
+function initLogin(){[0,1,2,3].forEach(i=>{const el=document.getElementById('p'+i);el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'');if(el.value.length===1&&i<3)document.getElementById('p'+(i+1)).focus();});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&el.value===''&&i>0)document.getElementById('p'+(i-1)).focus();if(e.key==='Enter')doLogin();});});document.getElementById('lE').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('p0').focus();});}
+
+async function doLogin(){
+  const email=document.getElementById('lE').value.trim();const pin=[0,1,2,3].map(i=>document.getElementById('p'+i).value).join('');const err=document.getElementById('lErr');
+  if(!email){err.textContent='Enter your email.';return;}if(pin.length!==4){err.textContent='Enter your 4-digit PIN.';return;}
+  const btn=document.getElementById('lBtn');btn.disabled=true;btn.textContent='Signing in...';err.textContent='';
+  try{
+    const res=await fetch(AUTH_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,pin})});
+    const data=await res.json();
+    if(data.ok){
+      user={contactId:data.contactId,name:data.name,email:data.email,token:data.token,isAdmin:data.isAdmin||false};
+      if(data.tasks?.length)tasks=data.tasks;
+      if(data.sessions?.length)sessions=data.sessions.map(parseS);
+      if(data.salesMetrics)salesMetrics=data.salesMetrics;
+      salesMetrics=checkReset(salesMetrics||defMetrics());
+      save();render();
+    }else{err.textContent=data.error||'Incorrect email or PIN.';btn.disabled=false;btn.textContent='Sign In →';}
+  }catch(e){err.textContent='Connection error.';btn.disabled=false;btn.textContent='Sign In →';}
+}
+
+function doLogout(){if(!confirm('Sign out?'))return;user=null;running=false;elapsed=0;clearAll();sessions=[];tasks=[];completedHistory=[];sessionDone=[];adminData=null;selectedMember=null;salesMetrics=null;try{localStorage.removeItem(SK);}catch(e){}render();}
+
+function appHTML(){
+  const adminTab=user.isAdmin?`<div class="tab" id="tab-admin" onclick="switchTab('admin')">Admin</div>`:'';
+  return`<div class="app-shell">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">B</div>
+      <div class="topbar-divider"></div>
+      <span class="topbar-app">Work Tracker</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <div class="user-ava">${ini(user.name)}</div>
+        <div style="min-width:0;">
+          <div class="user-nm">${user.name}${user.isAdmin?'<span class="admin-tag">ADMIN</span>':''}</div>
+          <div class="user-em">${user.email}</div>
+        </div>
+      </div>
+      <button class="btn-out" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+  <div class="tabs-wrap">
+    <div class="tab active" id="tab-timer" onclick="switchTab('timer')">Timer</div>
+    <div class="tab" id="tab-tasks" onclick="switchTab('tasks')">Tasks</div>
+    <div class="tab" id="tab-sessions" onclick="switchTab('sessions')">Sessions</div>
+    <div class="tab" id="tab-week" onclick="switchTab('week')">Summary</div>
+    <div class="tab" id="tab-sales" onclick="switchTab('sales')">Sales</div>
+    ${adminTab}
+  </div>
+  <div class="content">
+    <div id="pane-timer">${timerHTML()}</div>
+    <div id="pane-tasks" class="hidden"></div>
+    <div id="pane-sessions" class="hidden"></div>
+    <div id="pane-week" class="hidden"></div>
+    <div id="pane-sales" class="hidden"></div>
+    ${user.isAdmin?'<div id="pane-admin" class="hidden"></div>':''}
+  </div>
+</div>`;}
+
+function initApp(){document.addEventListener('mousemove',onAct);document.addEventListener('keydown',onAct);document.addEventListener('mousedown',onAct);document.addEventListener('scroll',onAct);updateMetrics();renderTimerTasks();renderWeek();}
+
+function switchTab(tab){
+  const tabs=['timer','tasks','sessions','week','sales'];if(user.isAdmin)tabs.push('admin');
+  tabs.forEach(t=>{const p=document.getElementById('pane-'+t),tb=document.getElementById('tab-'+t);if(p)p.className=t===tab?'':'hidden';if(tb)tb.className='tab'+(t===tab?' active':'');});
+  if(tab==='tasks'){document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();}
+  if(tab==='sessions')document.getElementById('pane-sessions').innerHTML=sessionsHTML();
+  if(tab==='week')renderWeek();
+  if(tab==='sales')renderSales();
+  if(tab==='admin')renderAdmin();
+  if(tab==='timer')renderTimerTasks();
+}
+
+function timerHTML(){return`<div class="card"><div class="metrics"><div class="metric"><div class="metric-val blue" id="mToday">0m</div><div class="metric-label">Today</div></div><div class="metric"><div class="metric-val" id="mSess">0</div><div class="metric-label">Sessions</div></div><div class="metric"><div class="metric-val" id="mSync">0</div><div class="metric-label">Synced</div></div></div><div class="timer-display" id="tDisp">00:00:00</div><div class="timer-status" id="tStatus"></div><div class="idle-warn" id="idleWarn"><div class="idle-warn-text">No activity — pausing in <span id="idleCnt" style="font-weight:800">60s</span></div><div class="idle-prog-track"><div class="idle-prog-fill" id="idleProg" style="width:100%"></div></div></div><div class="idle-paused" id="idlePaused" onclick="resumeTimer()">⏸ Paused after 15 min — click to resume</div><div class="timer-controls"><button class="btn-start" id="startBtn" onclick="startTimer()">▶ Start</button><button class="btn-stop" id="stopBtn" onclick="stopTimer()" disabled>■ Stop</button></div><div class="note-input"><input type="text" id="noteIn" placeholder="Add a note..." /></div><div class="sync-msg" id="syncMsg"></div></div><div class="card"><div class="card-title">Active Tasks</div><div id="timerTasks"><div class="task-empty">No tasks yet.</div></div></div>`;}
+
+function tick(){if(!running)return;document.getElementById('tDisp').textContent=fmt(elapsed+(Date.now()-startTime));document.getElementById('tDisp').className='timer-display running';}
+function startTimer(){if(running)return;running=true;startTime=Date.now();sessionDone=[];document.getElementById('startBtn').disabled=true;document.getElementById('stopBtn').disabled=false;document.getElementById('tStatus').innerHTML='<span class="badge badge-run">Live</span>';document.getElementById('idlePaused').style.display='none';document.getElementById('idleWarn').style.display='none';document.getElementById('syncMsg').textContent='';tickInt=setInterval(tick,1000);resetIdle();renderTimerTasks();}
+function stopTimer(){if(!running)return;const total=elapsed+(Date.now()-startTime);running=false;elapsed=0;clearAll();document.getElementById('startBtn').disabled=false;document.getElementById('stopBtn').disabled=true;document.getElementById('tStatus').innerHTML='';document.getElementById('tDisp').textContent='00:00:00';document.getElementById('tDisp').className='timer-display';document.getElementById('idlePaused').style.display='none';document.getElementById('idleWarn').style.display='none';const note=document.getElementById('noteIn').value.trim();document.getElementById('noteIn').value='';if(total<5000)return;const now=new Date();const snap=[...sessionDone];snap.forEach(t=>completedHistory.unshift({...t,completedAt:now,sessionDate:todayISO()}));sessionDone=[];renderTimerTasks();const s={id:Date.now(),start:new Date(now-total),end:now,duration:total,note,sent:false,failed:false,completedTasks:snap};sessions.unshift(s);save();updateMetrics();autoSync(s);saveTasks();}
+function clearAll(){clearInterval(tickInt);clearTimeout(idleTO);clearTimeout(warnTO);clearInterval(cntInt);}
+function showWarn(){if(!running)return;document.getElementById('idleWarn').style.display='block';document.getElementById('idleProg').style.width='100%';let s=Math.round(WARN_MS/1000);document.getElementById('idleCnt').textContent=s+'s';cntInt=setInterval(()=>{s--;document.getElementById('idleCnt').textContent=s+'s';document.getElementById('idleProg').style.width=Math.round((s/(WARN_MS/1000))*100)+'%';if(s<=0)clearInterval(cntInt);},1000);}
+function pauseIdle(){if(!running)return;elapsed+=Date.now()-startTime;running=false;clearInterval(tickInt);clearInterval(cntInt);document.getElementById('idleWarn').style.display='none';document.getElementById('tStatus').innerHTML='<span class="badge badge-idle">Paused</span>';document.getElementById('idlePaused').style.display='block';}
+function resumeTimer(){if(running||document.getElementById('stopBtn').disabled)return;document.getElementById('idlePaused').style.display='none';document.getElementById('idleWarn').style.display='none';running=true;startTime=Date.now();tickInt=setInterval(tick,1000);document.getElementById('tStatus').innerHTML='<span class="badge badge-run">Live</span>';resetIdle();}
+function resetIdle(){clearTimeout(idleTO);clearTimeout(warnTO);clearInterval(cntInt);document.getElementById('idleWarn').style.display='none';warnTO=setTimeout(showWarn,IDLE_MS-WARN_MS);idleTO=setTimeout(pauseIdle,IDLE_MS);}
+function onAct(){if(running)resetIdle();}
+function updateMetrics(){const t=sessions.filter(s=>{try{return new Date(s.start).toISOString().split('T')[0]===todayISO();}catch(e){return false;}});const mT=document.getElementById('mToday'),mS=document.getElementById('mSess'),mSy=document.getElementById('mSync');if(mT)mT.textContent=fmtMs(t.reduce((a,s)=>a+s.duration,0));if(mS)mS.textContent=sessions.length;if(mSy)mSy.textContent=sessions.filter(s=>s.sent).length;}
+
+function newTask(name=''){return{id:Date.now(),name,description:'',progress:0,status:'todo',dueDate:'',assignedTo:user?.contactId||'',assignedName:user?.name||'',isProject:false,requestedFor:'',requestedForName:''};}
+
+function tasksHTML(){
+  const myTasks=tasks.filter(t=>!t.assignedTo||t.assignedTo===user.contactId);
+  const assigned=tasks.filter(t=>t.assignedTo&&t.assignedTo!==user.contactId);
+  const todo=myTasks.filter(t=>t.status==='todo'&&!t.isProject),inp=myTasks.filter(t=>t.status==='inprogress'&&!t.isProject),proj=myTasks.filter(t=>t.isProject);
+  return`<div class="card">
+    <div class="card-title">Add Task / Project</div>
+    <div class="task-add"><input type="text" id="newTask" placeholder="Task or project name..." /><button class="btn-add" onclick="addTask()">+ Add</button></div>
+    <div style="margin-bottom:12px;"><label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray);cursor:pointer;"><input type="checkbox" id="isProjectCheck" style="accent-color:var(--purple);" /><span>Mark as Project</span></label></div>
+    ${proj.length?`<div class="task-section-hdr">Projects</div>${proj.map(t=>taskRowHTML(t)).join('')}`:''}
+    <div class="task-section-hdr">To Do (${todo.length})</div>
+    ${todo.length?todo.map(t=>taskRowHTML(t)).join(''):'<div class="task-empty">Nothing here yet.</div>'}
+    <div class="task-section-hdr">In Progress (${inp.length})</div>
+    ${inp.length?inp.map(t=>taskRowHTML(t)).join(''):'<div class="task-empty">No active tasks.</div>'}
+    <div class="task-section-hdr">Completed This Session</div>
+    ${sessionDone.length?sessionDone.map(t=>`<div class="task-row"><div class="check-circle"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="task-name done">${t.name}</span></div>`).join(''):'<div class="task-empty">None yet.</div>'}
+    ${assigned.length?`<div class="task-section-hdr">Assigned to Others</div>${assigned.map(t=>taskRowHTML(t,true)).join('')}`:''}
+    ${user.isAdmin?`<div class="task-section-hdr" style="color:var(--warning);">Pending Requests</div><div id="pending-reqs">${renderPendingReqs()}</div>`:'<div id="pending-reqs"></div>'}
+  </div>
+  <div class="card"><div class="card-title">Completed History</div>${completedHistory.length?completedHistory.map(t=>`<div class="completed-row"><div class="check-circle"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="completed-name">${t.name}</span><span class="completed-date">${fmtDate(t.sessionDate)}</span></div>`).join(''):'<div class="task-empty">No completed tasks yet.</div>'}</div>`;}
+
+function renderPendingReqs(){const reqs=tasks.filter(t=>t.status==='requested');if(!reqs.length)return'<div class="task-empty">No pending requests.</div>';return reqs.map(t=>`<div class="request-row"><div class="request-info">${t.name}<div class="request-sub">From ${t.assignedName||'?'} → for ${t.requestedForName||'?'}</div></div><button class="btn-approve" onclick="approveReq('${t.id}')">Approve</button><button class="btn-decline" onclick="declineReq('${t.id}')">Decline</button></div>`).join('');}
+
+function taskRowHTML(t,readonly=false){
+  const lbl={todo:'To Do',inprogress:'In Progress',requested:'Requested'},nxt={todo:'inprogress',inprogress:'todo'};
+  const cls={todo:'tag-todo',inprogress:'tag-inp'};
+  return`<div class="task-row" onclick="openDetail('${t.id}')">
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        ${t.isProject?'<span class="tag tag-proj">Project</span>':''}
+        <span class="task-name">${t.name}</span>
+      </div>
+      ${t.description?`<div class="task-meta">${t.description.substring(0,55)}${t.description.length>55?'...':''}</div>`:''}
+      ${t.dueDate?`<div class="task-meta">📅 ${fmtDate(t.dueDate)}</div>`:''}
+      ${t.assignedName&&t.assignedTo!==user.contactId?`<div><span class="assigned-badge">→ ${t.assignedName}</span></div>`:''}
+      ${t.progress>0?`<div class="task-progress-mini"><div class="task-progress-mini-fill" style="width:${t.progress}%"></div></div>`:''}
+    </div>
+    ${!readonly&&t.status!=='requested'?`<button class="tag ${cls[t.status]||'tag-todo'}" onclick="event.stopPropagation();cycleStatus('${t.id}')">${lbl[t.status]||'To Do'}</button>`:''}
+    ${!readonly&&t.status!=='requested'?`<button class="tag tag-done-btn" onclick="event.stopPropagation();doneTask('${t.id}')">Done ✓</button>`:''}
+    <button class="task-del" onclick="event.stopPropagation();delTask('${t.id}')">✕</button>
+  </div>`;}
+
+function bindTaskInputs(){const el=document.getElementById('newTask');if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});}
+function addTask(){const el=document.getElementById('newTask');const name=el.value.trim();if(!name)return;const isProj=document.getElementById('isProjectCheck')?.checked||false;const t=newTask(name);t.isProject=isProj;tasks.push(t);el.value='';if(document.getElementById('isProjectCheck'))document.getElementById('isProjectCheck').checked=false;save();document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();renderTimerTasks();}
+function cycleStatus(id){const t=tasks.find(t=>String(t.id)===String(id));if(!t)return;t.status=t.status==='todo'?'inprogress':'todo';save();document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();renderTimerTasks();}
+function doneTask(id){const t=tasks.find(t=>String(t.id)===String(id));if(!t)return;tasks=tasks.filter(t=>String(t.id)!==String(id));sessionDone.push({id:t.id,name:t.name});save();document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();renderTimerTasks();}
+function delTask(id){tasks=tasks.filter(t=>String(t.id)!==String(id));save();const tp=document.getElementById('pane-tasks');if(tp&&!tp.classList.contains('hidden')){tp.innerHTML=tasksHTML();bindTaskInputs();}renderTimerTasks();}
+function approveReq(id){const t=tasks.find(t=>String(t.id)===String(id));if(!t)return;t.status='todo';t.assignedTo=t.requestedFor;t.assignedName=t.requestedForName;save();document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();}
+function declineReq(id){tasks=tasks.filter(t=>String(t.id)!==String(id));save();document.getElementById('pane-tasks').innerHTML=tasksHTML();bindTaskInputs();}
+
+function renderTimerTasks(){const el=document.getElementById('timerTasks');if(!el)return;const active=tasks.filter(t=>(t.assignedTo===user.contactId||!t.assignedTo)&&(t.status==='todo'||t.status==='inprogress'));if(!active.length&&!sessionDone.length){el.innerHTML='<div class="task-empty">No tasks yet — add in Tasks tab.</div>';return;}el.innerHTML=active.map(t=>taskRowHTML(t)).join('')+sessionDone.map(t=>`<div class="task-row"><div class="check-circle"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="task-name done">${t.name}</span></div>`).join('');}
+
+function openDetail(id){
+  const t=tasks.find(t=>String(t.id)===String(id));if(!t)return;
+  const canEdit=!t.assignedTo||t.assignedTo===user.contactId||user.isAdmin;
+  const teamOpts=user.isAdmin&&teamContacts.length?teamContacts.map(c=>`<option value="${c.id}" ${t.assignedTo===c.id?'selected':''}>${c.name}</option>`).join(''):'';
+  const reqOpts=teamContacts.filter(c=>c.id!==user.contactId).map(c=>`<option value="${c.id}|${c.name}">${c.name}</option>`).join('');
+  document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-hdr"><span class="modal-title">${t.isProject?'📁':'📋'} ${t.isProject?'Project':'Task'} Detail</span><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="modal-field"><label>NAME</label><input type="text" id="md-name" value="${t.name}" ${canEdit?'':'readonly'} /></div>
+      <div class="modal-field"><label>DESCRIPTION</label><textarea id="md-desc" ${canEdit?'':'readonly'}>${t.description||''}</textarea></div>
+      <div class="modal-field"><label>PROGRESS — ${t.progress||0}%</label>
+        <div class="prog-row"><input type="range" id="md-prog" min="0" max="100" value="${t.progress||0}" ${canEdit?'':'disabled'} oninput="document.getElementById('md-pct').textContent=this.value+'%';document.getElementById('md-bar').style.width=this.value+'%'" /><span class="prog-pct" id="md-pct">${t.progress||0}%</span></div>
+        <div class="prog-bar-lg"><div class="prog-bar-lg-fill" id="md-bar" style="width:${t.progress||0}%"></div></div>
+      </div>
+      <div class="modal-field"><label>DUE DATE</label><input type="date" id="md-due" value="${t.dueDate||''}" ${canEdit?'':'readonly'} /></div>
+      ${user.isAdmin&&teamOpts?`<div class="modal-field"><label>ASSIGN TO</label><select id="md-assign"><option value="">Unassigned</option>${teamOpts}</select></div>`:''}
+      ${!user.isAdmin&&reqOpts?`<div class="modal-field"><label>REQUEST FOR TEAMMATE</label><select id="md-req"><option value="">Select teammate...</option>${reqOpts}</select></div>`:''}
+      <div class="modal-field"><label>TYPE</label><label style="display:flex;align-items:center;gap:7px;font-weight:400;font-size:12px;"><input type="checkbox" id="md-proj" ${t.isProject?'checked':''} style="accent-color:var(--purple);" ${canEdit?'':'disabled'} /> Mark as Project</label></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-danger" onclick="delTask('${t.id}');closeModal()">Delete</button>
+      <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+      ${canEdit?`<button class="btn-modal-save" onclick="saveDetail('${t.id}')">Save</button>`:''}
+    </div>
+  </div></div>`;}
+
+function saveDetail(id){const t=tasks.find(t=>String(t.id)===String(id));if(!t)return;t.name=document.getElementById('md-name').value.trim()||t.name;t.description=document.getElementById('md-desc').value.trim();t.progress=parseInt(document.getElementById('md-prog').value)||0;t.dueDate=document.getElementById('md-due').value;t.isProject=document.getElementById('md-proj').checked;const aEl=document.getElementById('md-assign');if(aEl){const c=teamContacts.find(c=>c.id===aEl.value);if(c){t.assignedTo=c.id;t.assignedName=c.name;}else{t.assignedTo=user.contactId;t.assignedName=user.name;}}const rEl=document.getElementById('md-req');if(rEl&&rEl.value){const[rid,rname]=rEl.value.split('|');t.requestedFor=rid;t.requestedForName=rname;t.status='requested';}save();closeModal();const tp=document.getElementById('pane-tasks');if(tp&&!tp.classList.contains('hidden')){tp.innerHTML=tasksHTML();bindTaskInputs();}renderTimerTasks();}
+function closeModal(){document.getElementById('modal-root').innerHTML='';}
+
+function sessionsHTML(){if(!sessions.length)return`<div class="card"><div class="card-title">All Sessions</div><div class="task-empty">No sessions yet.</div></div>`;return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div class="card-title" style="margin:0">All Sessions</div><button class="btn-retry" onclick="retryFailed()">Retry ↗</button></div>${sessions.map(s=>{const cls=s.sent?'pill-synced':s.failed?'pill-failed':'pill-local';const sd=s.start instanceof Date?s.start:new Date(s.start);const tl=s.completedTasks?.length?`<div class="session-tasks-line">+${s.completedTasks.length} tasks completed</div>`:'';return`<div class="session-row"><div style="min-width:0;"><div class="session-dur">${fmtMs(s.duration)}</div><div class="session-meta">${fmtTime(sd)} · ${sd.toLocaleDateString('en-US',{month:'short',day:'numeric'})}${s.note?' · '+s.note:''}</div>${tl}</div><span class="pill ${cls}">${s.sent?'Synced':s.failed?'Failed':'Local'}</span></div>`;}).join('')}</div>`;}
+
+async function saveTasks(){if(!user)return;try{await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'save_tasks',contactId:user.contactId,userName:user.name,pending_tasks:tasks})});}catch(e){}}
+async function saveSalesMetrics(){if(!user)return;try{await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'save_sales',contactId:user.contactId,userName:user.name,sales_metrics:JSON.stringify(salesMetrics)})});}catch(e){}}
+async function autoSync(s){const msg=document.getElementById('syncMsg');msg.textContent='Syncing...';msg.style.color='var(--gray-light)';try{const res=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'session',contactId:user.contactId,userName:user.name,date:s.start.toISOString().split('T')[0],start:s.start.toISOString(),end:s.end.toISOString(),duration_min:Math.round(s.duration/60000),duration_hm:fmtMs(s.duration),note:s.note||'',completed_tasks:s.completedTasks.map(t=>t.name),pending_tasks:tasks.map(t=>({name:t.name,status:t.status}))})});if(res.ok||res.status===200){s.sent=true;msg.textContent='✓ Synced';msg.style.color='var(--success)';}else throw new Error();}catch(e){s.failed=true;msg.textContent='Sync failed';msg.style.color='var(--danger)';}save();updateMetrics();setTimeout(()=>{if(msg.textContent==='✓ Synced')msg.textContent='';},4000);}
+async function retryFailed(){const failed=sessions.filter(s=>s.failed||!s.sent);if(!failed.length){alert('Nothing to retry.');return;}let ok=0;for(const s of failed){try{const res=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'session',contactId:user.contactId,userName:user.name,date:s.start.toISOString().split('T')[0],start:s.start.toISOString(),end:s.end.toISOString(),duration_min:Math.round(s.duration/60000),duration_hm:fmtMs(s.duration),note:s.note||'',completed_tasks:s.completedTasks.map(t=>t.name),pending_tasks:tasks.map(t=>({name:t.name,status:t.status}))})});if(res.ok||res.status===200){s.sent=true;s.failed=false;ok++;}}catch(e){}}save();document.getElementById('pane-sessions').innerHTML=sessionsHTML();updateMetrics();}
+
+function getWD(off){const d=new Date(),day=d.getDay(),mon=new Date(d);mon.setDate(d.getDate()-((day+6)%7)+off*7);mon.setHours(0,0,0,0);return DAYS.map((_,i)=>{const dd=new Date(mon);dd.setDate(mon.getDate()+i);return dd.toISOString().split('T')[0];});}
+function getHrs(iso,src){return(src||sessions).filter(s=>{try{return new Date(s.start).toISOString().split('T')[0]===iso;}catch(e){return false;}}).reduce((a,s)=>a+s.duration,0)/3600000;}
+function shiftWeek(d){weekOffset+=d;renderWeek();}
+function renderWeek(){const pane=document.getElementById('pane-week');if(!pane)return;const dates=getWD(weekOffset),vals=dates.map(d=>getHrs(d));const total=vals.reduce((a,b)=>a+b,0),dw=vals.filter(v=>v>0).length,avg=dw>0?total/dw:0;const mx=Math.max(...vals,1);const wkDone=completedHistory.filter(t=>dates.includes(t.sessionDate));const inpT=tasks.filter(t=>t.status==='inprogress'),todoT=tasks.filter(t=>t.status==='todo');let ts='';if(wkDone.length)ts+=`\nCompleted:\n`+wkDone.map(t=>`  [x] ${t.name}`).join('\n');if(inpT.length)ts+=`\n\nIn progress:\n`+inpT.map(t=>`  [-] ${t.name}`).join('\n');if(todoT.length)ts+=`\n\nTo do:\n`+todoT.map(t=>`  [ ] ${t.name}`).join('\n');const lines=DAYS.map((d,i)=>vals[i]>0?`  ${d} ${fmtDate(dates[i])}: ${fmtH(vals[i])}`:`  ${d} ${fmtDate(dates[i])}: —`).join('\n');const eb=`Weekly work summary: ${fmtDate(dates[0])} – ${fmtDate(dates[6])}\nUser: ${user.name}\n\nTotal:  ${fmtH(total)}\nDays:   ${dw}\nAvg:    ${fmtH(avg)}\n\nBreakdown:\n${lines}${ts?'\n'+ts:''}\n\n—\nBizSpeed AI Work Tracker`;pane.innerHTML=`<div class="card"><div class="week-nav"><button class="btn-nav" onclick="shiftWeek(-1)">← Prev</button><span class="week-lbl">${fmtDate(dates[0])} – ${fmtDate(dates[6])}</span><button class="btn-nav" onclick="shiftWeek(1)">Next →</button></div><div class="metrics"><div class="metric"><div class="metric-val blue">${fmtH(total)}</div><div class="metric-label">Total hrs</div></div><div class="metric"><div class="metric-val">${fmtH(avg)}</div><div class="metric-label">Daily avg</div></div><div class="metric"><div class="metric-val">${dw}</div><div class="metric-label">Days worked</div></div></div><div class="card-title">Daily Breakdown</div>${DAYS.map((day,i)=>`<div class="day-bar-row"><span class="day-lbl">${day}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((vals[i]/mx)*100)}%"></div></div><span class="day-val">${vals[i]>0?fmtH(vals[i]):'—'}</span></div>`).join('')}</div><div class="card"><div class="card-title">Email Summary</div><div class="email-preview" id="emailPrev">${eb}</div><hr class="sep"><div class="inline-row"><label>SEND TO</label><input type="email" id="sendTo" placeholder="recipient@email.com" /></div><div style="display:flex;gap:7px;margin-top:4px;"><button class="btn-send" id="sendBtn" onclick="sendSummary()">Send Email ↗</button><button class="btn-copy" onclick="copyEmail()">Copy</button></div><div class="status-line" id="wkStatus"></div></div>`;}
+async function sendSummary(){const to=document.getElementById('sendTo').value.trim();if(!to){showWS('Enter email.',false);return;}const dates=getWD(weekOffset),vals=dates.map(d=>getHrs(d)),total=vals.reduce((a,b)=>a+b,0),dw=vals.filter(v=>v>0).length;const wkDone=completedHistory.filter(t=>dates.includes(t.sessionDate));const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Sending...';try{const res=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'weekly_summary',to,contactId:user.contactId,userName:user.name,subject:`Work summary — ${user.name}: ${fmtDate(dates[0])} – ${fmtDate(dates[6])}`,body:document.getElementById('emailPrev').textContent,data:{week_start:dates[0],week_end:dates[6],total_hours:Math.round(total*100)/100,days_worked:dw,completed_tasks:wkDone.map(t=>t.name),pending_tasks:tasks.map(t=>({name:t.name,status:t.status}))}})});if(res.ok||res.status===200)showWS('✓ Sent!',true);else throw new Error();}catch(e){showWS('Failed.',false);}btn.disabled=false;btn.textContent='Send Email ↗';}
+function copyEmail(){navigator.clipboard.writeText(document.getElementById('emailPrev').textContent).then(()=>showWS('✓ Copied',true));}
+function showWS(msg,ok){const el=document.getElementById('wkStatus');el.textContent=msg;el.style.color=ok?'var(--success)':'var(--danger)';setTimeout(()=>el.textContent='',3000);}
+
+function renderSales(){
+  const pane=document.getElementById('pane-sales');if(!pane)return;
+  const sm=checkReset(salesMetrics||defMetrics());
+  pane.innerHTML=`
+  <div class="card">
+    <div class="sales-section-hdr"><div class="card-title" style="margin:0">Weekly Activity</div><span class="sales-period-note">Resets Mon · Week of ${fmtDate(sm.weekKey)}</span></div>
+    <div class="sales-grid">${sm.weekly.map(m=>salesCard(m)).join('')}</div>
+  </div>
+  <div class="card">
+    <div class="sales-section-hdr"><div class="card-title" style="margin:0">Monthly Output</div><span class="sales-period-note">Resets monthly · ${sm.monthKey}</span></div>
+    <div class="sales-grid">${sm.monthly.map(m=>salesCard(m)).join('')}</div>
+  </div>`;}
+
+function salesCard(m){
+  const p=pcnt(m.current,m.goal);
+  const col=p>=100?'var(--success)':p>=75?'var(--blue)':p>=50?'var(--warning)':'var(--danger)';
+  return`<div class="sales-card ${m.period==='w'?'weekly':'monthly'}">
+    <div class="sales-label">${m.label}</div>
+    <span class="sales-period-badge ${m.period}">${m.period==='w'?'Weekly':'Monthly'}</span>
+    <div class="sales-value" style="color:${col}">${m.current.toLocaleString()}</div>
+    <div class="sales-goal-txt">Goal: ${m.goal.toLocaleString()} · ${p}%</div>
+    <div class="sales-prog-track"><div class="sales-prog-fill" style="width:${p}%;background:${col}"></div></div>
+    <div class="sales-inputs">
+      <input type="number" id="sv-${m.id}" value="${m.current}" min="0" placeholder="Current" />
+      ${user.isAdmin?`<input type="number" id="sg-${m.id}" value="${m.goal}" min="1" placeholder="Goal" />`:''}
+      <button class="btn-sales-save" onclick="updateSalesVal('${m.id}','${m.period}')">✓</button>
+    </div>
+  </div>`;}
+
+function updateSalesVal(id,period){const sm=checkReset(salesMetrics||defMetrics());const arr=period==='w'?sm.weekly:sm.monthly;const m=arr.find(x=>x.id===id);if(!m)return;const vEl=document.getElementById('sv-'+id);const gEl=document.getElementById('sg-'+id);if(vEl)m.current=parseInt(vEl.value)||0;if(gEl&&user.isAdmin)m.goal=parseInt(gEl.value)||m.goal;salesMetrics=sm;save();saveSalesMetrics();renderSales();}
+
+async function renderAdmin(){
+  const el=document.getElementById('pane-admin');if(!el)return;
+  if(selectedMember){renderMemberDetail();return;}
+  if(adminLoading){el.innerHTML='<div class="card"><div class="admin-loading"><div class="admin-spinner"></div>Loading...</div></div>';return;}
+  if(!adminData){
+    adminLoading=true;el.innerHTML='<div class="card"><div class="admin-loading"><div class="admin-spinner"></div>Loading team data...</div></div>';
+    try{const res=await fetch(ADMIN_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestedBy:user.contactId})});const data=await res.json();if(data.ok){adminData=data.team;teamContacts=data.team.map(m=>({id:m.contactId,name:m.name}));}}
+    catch(e){el.innerHTML='<div class="card"><div class="admin-loading">Could not load team data.</div></div>';adminLoading=false;return;}
+    adminLoading=false;
+  }
+  renderAdminOverview();
+}
+
+function getAWD(){return getWD(adminWeekOffset);}
+function getMWH(m){const dates=getAWD();return m.sessions.filter(s=>{try{return dates.includes(new Date(s.start).toISOString().split('T')[0]);}catch(e){return false;}}).reduce((a,s)=>a+s.duration,0)/3600000;}
+function getMTH(m){return m.sessions.reduce((a,s)=>a+s.duration,0)/3600000;}
+
+function renderAdminOverview(){
+  const el=document.getElementById('pane-admin');if(!el)return;
+  const dates=getAWD(),team=adminData||[];
+  const totalHrs=team.reduce((a,m)=>a+getMWH(m),0);
+  const totalSess=team.reduce((a,m)=>a+m.sessions.filter(s=>{try{return dates.includes(new Date(s.start).toISOString().split('T')[0]);}catch(e){return false;}}).length,0);
+  const maxH=Math.max(...team.map(getMWH),1);
+  const pendingReqs=tasks.filter(t=>t.status==='requested');
+  el.innerHTML=`<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div class="card-title" style="margin:0">Team Overview</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="btn-nav" onclick="shiftAW(-1)">← Prev</button>
+        <span style="font-size:12px;font-weight:700;color:var(--dark)">${fmtDate(dates[0])} – ${fmtDate(dates[6])}</span>
+        <button class="btn-nav" onclick="shiftAW(1)">Next →</button>
+        <button class="btn-assign" onclick="openAssign()">+ Assign Task</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val blue">${fmtH(totalHrs)}</div><div class="metric-label">Team total</div></div>
+      <div class="metric"><div class="metric-val">${team.length}</div><div class="metric-label">Members</div></div>
+      <div class="metric"><div class="metric-val">${totalSess}</div><div class="metric-label">Sessions</div></div>
+    </div>
+    ${pendingReqs.length?`<div style="background:var(--warning-bg);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--warning);font-weight:600;">⚠ ${pendingReqs.length} task request${pendingReqs.length>1?'s':''} pending</div>`:''}
+    <div class="card-title">Team Members</div>
+    <div class="team-grid">${team.map(m=>{const hrs=getMWH(m);const p=Math.round((hrs/maxH)*100);const sc=m.sessions.filter(s=>{try{return dates.includes(new Date(s.start).toISOString().split('T')[0]);}catch(e){return false;}}).length;const mt=tasks.filter(t=>t.assignedTo===m.contactId).length;return`<div class="member-card" onclick="selMember('${m.contactId}')"><div class="member-ava">${ini(m.name)}</div><div class="member-name">${m.name}</div><div class="member-hrs">${fmtH(hrs)}</div><div class="member-sessions">${sc} sessions · ${mt} tasks</div><div class="member-bar-track"><div class="member-bar-fill" style="width:${p}%"></div></div></div>`;}).join('')}</div>
+  </div>`;}
+
+function openAssign(){
+  const team=adminData||[];
+  const teamOpts=team.map(m=>`<option value="${m.contactId}|${m.name}">${m.name}</option>`).join('');
+  const existing=tasks.filter(t=>!t.assignedTo||t.assignedTo===user.contactId);
+  const existOpts=existing.length?`<optgroup label="Existing tasks">${existing.map(t=>`<option value="ex:${t.id}">${t.name}</option>`).join('')}</optgroup>`:'';
+  document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-hdr"><span class="modal-title">Assign Task</span><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="modal-field"><label>ASSIGN TO</label><select id="at-member"><option value="">Select employee...</option>${teamOpts}</select></div>
+      <div class="modal-field"><label>TASK</label><select id="at-type" onchange="document.getElementById('at-new').style.display=this.value==='new'?'block':'none'"><option value="new">Create new task</option>${existOpts}</select></div>
+      <div id="at-new">
+        <div class="modal-field"><label>TASK NAME</label><input type="text" id="at-name" placeholder="Task name..." /></div>
+        <div class="modal-field"><label>DESCRIPTION</label><textarea id="at-desc" placeholder="Optional description..."></textarea></div>
+        <div class="modal-field"><label>DUE DATE</label><input type="date" id="at-due" /></div>
+        <div class="modal-field"><label>TYPE</label><label style="display:flex;align-items:center;gap:7px;font-weight:400;font-size:12px;"><input type="checkbox" id="at-proj" style="accent-color:var(--purple);" /> Mark as Project</label></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-modal-cancel" onclick="closeModal()">Cancel</button><button class="btn-modal-save" onclick="doAssign()">Assign</button></div>
+  </div></div>`;}
+
+function doAssign(){const mVal=document.getElementById('at-member').value;if(!mVal){alert('Select an employee.');return;}const[mId,mName]=mVal.split('|');const tVal=document.getElementById('at-type').value;if(tVal.startsWith('ex:')){const tid=tVal.replace('ex:','');const t=tasks.find(t=>String(t.id)===tid);if(t){t.assignedTo=mId;t.assignedName=mName;}}else{const name=document.getElementById('at-name').value.trim();if(!name){alert('Enter a task name.');return;}const t=newTask(name);t.description=document.getElementById('at-desc').value.trim();t.dueDate=document.getElementById('at-due').value;t.isProject=document.getElementById('at-proj').checked;t.assignedTo=mId;t.assignedName=mName;tasks.push(t);}save();saveTasks();closeModal();renderAdminOverview();alert(`Task assigned to ${mName}!`);}
+
+function shiftAW(d){adminWeekOffset+=d;if(selectedMember)renderMemberDetail();else renderAdminOverview();}
+function selMember(id){selectedMember=id;renderMemberDetail();}
+
+function renderMemberDetail(){
+  const el=document.getElementById('pane-admin');if(!el)return;
+  const m=(adminData||[]).find(m=>m.contactId===selectedMember);if(!m)return;
+  const dates=getAWD(),wkS=m.sessions.filter(s=>{try{return dates.includes(new Date(s.start).toISOString().split('T')[0]);}catch(e){return false;}});
+  const wkH=wkS.reduce((a,s)=>a+s.duration,0)/3600000,totH=getMTH(m);
+  const vals=dates.map(iso=>m.sessions.filter(s=>{try{return new Date(s.start).toISOString().split('T')[0]===iso;}catch(e){return false;}}).reduce((a,s)=>a+s.duration,0)/3600000);
+  const mx=Math.max(...vals,1);
+  const mTasks=tasks.filter(t=>t.assignedTo===m.contactId);
+  const mProj=mTasks.filter(t=>t.isProject);
+  const mActive=mTasks.filter(t=>!t.isProject&&t.status!=='done');
+  el.innerHTML=`<div class="card">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="back-btn" onclick="clearMember()">← Back</button>
+      <div class="detail-name">${m.name}</div>
+      <button class="btn-assign" onclick="openAssign()">+ Assign Task</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:6px;align-items:center;margin-bottom:12px;">
+      <button class="btn-nav" onclick="shiftAW(-1)">← Prev</button>
+      <span style="font-size:12px;font-weight:700;">${fmtDate(dates[0])} – ${fmtDate(dates[6])}</span>
+      <button class="btn-nav" onclick="shiftAW(1)">Next →</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val blue">${fmtH(wkH)}</div><div class="metric-label">This week</div></div>
+      <div class="metric"><div class="metric-val">${wkS.length}</div><div class="metric-label">Sessions</div></div>
+      <div class="metric"><div class="metric-val">${fmtH(totH)}</div><div class="metric-label">All time</div></div>
+    </div>
+    <div class="card-title">Daily Breakdown</div>
+    ${DAYS.map((day,i)=>`<div class="day-bar-row"><span class="day-lbl">${day}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((vals[i]/mx)*100)}%"></div></div><span class="day-val">${vals[i]>0?fmtH(vals[i]):'—'}</span></div>`).join('')}
+  </div>
+  ${mProj.length?`<div class="card"><div class="card-title">Projects</div>${mProj.map(t=>`<div class="admin-task-row"><div class="admin-task-info"><div class="admin-task-name">📁 ${t.name}</div>${t.description?`<div class="admin-task-meta">${t.description.substring(0,50)}</div>`:''}<div style="height:3px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="height:100%;background:var(--purple);width:${t.progress||0}%;border-radius:2px;"></div></div></div><div class="admin-task-prog">${t.progress||0}%</div></div>`).join('')}</div>`:''}
+  <div class="card"><div class="card-title">Assigned Tasks</div>${mActive.length?mActive.map(t=>`<div class="admin-task-row"><div class="admin-task-info"><div class="admin-task-name">${t.name}</div><div class="admin-task-meta">${t.status==='inprogress'?'🔄 In Progress':'⏳ To Do'}${t.dueDate?' · Due '+fmtDate(t.dueDate):''}</div></div><div class="admin-task-prog">${t.progress||0}%</div></div>`).join(''):'<div class="task-empty">No active tasks assigned.</div>'}</div>
+  <div class="card"><div class="card-title">Sessions This Week</div>${wkS.length?wkS.map(s=>{const sd=new Date(s.start);const tl=s.completedTasks?.length?`<div class="session-tasks-line">+${s.completedTasks.length} tasks</div>`:'';return`<div class="session-row"><div style="min-width:0;"><div class="session-dur">${fmtMs(s.duration)}</div><div class="session-meta">${fmtTime(sd)} · ${sd.toLocaleDateString('en-US',{month:'short',day:'numeric'})}${s.note?' · '+s.note:''}</div>${tl}</div></div>`;}).join(''):'<div class="task-empty">No sessions this week.</div>'}</div>`;}
+
+function clearMember(){selectedMember=null;renderAdminOverview();}
+
+load();render();
+</script>
